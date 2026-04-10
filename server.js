@@ -1,17 +1,17 @@
-require("dotenv").config();
 const express = require("express");
-const bodyParser = require("body-parser");
-
-const webhookRoutes = require("./routes/webhook");
-
 const app = express();
-app.use(bodyParser.json());
 
-app.use("/webhook", webhookRoutes);
+app.use(express.json());
+
+// IMPORT ROUTE
+const webhookRoute = require("./routes/webhook");
+
+// USE ROUTE
+app.use("/webhook", webhookRoute);
 
 app.get("/", (req, res) => {
-  res.send("WhatsApp AI Bot Running...");
+  res.send("Bot is running...");
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.listen(PORT, () => console.log("Server running on port", PORT));
