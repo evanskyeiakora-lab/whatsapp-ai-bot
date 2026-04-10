@@ -1,12 +1,16 @@
+require("dotenv").config();
 const express = require("express");
 const app = express();
 
-app.use(express.json());
-
-// IMPORT ROUTE
+const connectDB = require("./config/db");
 const webhookRoute = require("./routes/webhook");
 
-// USE ROUTE
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+connectDB();
+
+// Routes
 app.use("/webhook", webhookRoute);
 
 app.get("/", (req, res) => {

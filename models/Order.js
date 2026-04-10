@@ -1,15 +1,10 @@
 const mongoose = require("mongoose");
 
 const orderSchema = new mongoose.Schema({
-  customerPhone: String,
-  businessId: mongoose.Schema.Types.ObjectId,
+  phone: String,
   product: String,
   quantity: Number,
-  total: Number,
-  status: {
-    type: String,
-    default: "pending"
-  }
-});
+  status: { type: String, default: "pending" }
+}, { timestamps: true });
 
 module.exports = mongoose.model("Order", orderSchema);
